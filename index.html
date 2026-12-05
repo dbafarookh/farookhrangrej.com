@@ -3,109 +3,375 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Farookh Rangrej</title>
-  <meta name="description" content="The personal website of Farookh Rangrej.">
-  <meta property="og:title" content="Farookh Rangrej">
-  <meta property="og:description" content="The personal website of Farookh Rangrej.">
-  <meta property="og:type" content="website">
+  <title>Farookh Rangrej · Senior Architect, AI &amp; Cloud Platforms</title>
+  <meta name="description" content="Farookh Rangrej is a Senior Architect for AI and cloud platforms in Abu Dhabi, with 16 years across AWS, Azure and Google Cloud.">
+  <meta property="og:title" content="Farookh Rangrej · Senior Architect, AI & Cloud Platforms">
+  <meta property="og:description" content="Designing secure, multi-cloud platforms for data and AI. Based in Abu Dhabi, UAE.">
+  <meta property="og:type" content="profile">
+  <meta property="og:url" content="https://farookhrangrej.com/">
+  <link rel="canonical" href="https://farookhrangrej.com/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111827'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-size='28' font-weight='700' fill='%23f9fafb'%3EFR%3C/text%3E%3C/svg%3E">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Farookh Rangrej",
+    "jobTitle": "Senior Architect, AI & Cloud Platforms",
+    "worksFor": { "@type": "Organization", "name": "Technology Innovation Institute" },
+    "address": { "@type": "PostalAddress", "addressLocality": "Abu Dhabi", "addressCountry": "AE" },
+    "alumniOf": "Manipal Institute of Technology",
+    "url": "https://farookhrangrej.com/",
+    "sameAs": ["https://www.linkedin.com/in/farookh-rangrej/"]
+  }
+  </script>
   <style>
     :root {
       --bg: #f7f5f2;
+      --surface: #ffffff;
       --ink: #14161a;
-      --muted: #5f6672;
-      --line: #dcd7cf;
+      --muted: #5c6370;
+      --line: #e3ded6;
       --accent: #b4532a;
+      --accent-soft: #f4e6dd;
+      --chip: #efebe5;
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #111316;
-        --ink: #f2efe9;
+        --bg: #101215;
+        --surface: #171a1e;
+        --ink: #f1eee8;
         --muted: #9aa1ab;
-        --line: #2a2e34;
-        --accent: #e0855c;
+        --line: #2a2e35;
+        --accent: #e58a60;
+        --accent-soft: #2c211b;
+        --chip: #22262c;
       }
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { height: 100%; }
+    html { scroll-behavior: smooth; }
     body {
       background: var(--bg);
       color: var(--ink);
       font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
-      display: flex;
-      flex-direction: column;
-      min-height: 100vh;
     }
-    main {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 48px 24px;
+    a { color: inherit; }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 0 24px; }
+
+    /* Nav */
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
     }
-    .card {
-      width: 100%;
-      max-width: 720px;
-    }
+    nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 600; }
     .mark {
-      width: 56px;
-      height: 56px;
-      border-radius: 14px;
-      background: var(--ink);
-      color: var(--bg);
-      display: grid;
-      place-items: center;
-      font-weight: 700;
-      font-size: 20px;
-      letter-spacing: 0.02em;
-      margin-bottom: 40px;
+      width: 32px; height: 32px; border-radius: 8px;
+      background: var(--ink); color: var(--bg);
+      display: grid; place-items: center;
+      font-size: 13px; font-weight: 700; letter-spacing: 0.02em;
     }
+    nav ul { list-style: none; display: flex; gap: 24px; font-size: 14px; }
+    nav ul a { text-decoration: none; color: var(--muted); }
+    nav ul a:hover { color: var(--ink); }
+    @media (max-width: 640px) { nav ul { display: none; } }
+
+    /* Hero */
+    header.hero { padding: 96px 0 72px; }
     .eyebrow {
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 16px;
+      font-size: 13px; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 18px;
     }
     h1 {
       font-family: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
       font-weight: 600;
-      font-size: clamp(44px, 9vw, 84px);
-      line-height: 1.02;
-      letter-spacing: -0.02em;
+      font-size: clamp(44px, 8vw, 80px);
+      line-height: 1.02; letter-spacing: -0.02em;
     }
-    .rule {
-      height: 1px;
-      background: var(--line);
-      margin: 36px 0 28px;
+    .role { font-size: clamp(19px, 2.6vw, 24px); margin-top: 18px; font-weight: 500; }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 14px; color: var(--muted); font-size: 15px; }
+    .meta span { display: inline-flex; align-items: center; gap: 6px; }
+    .meta svg { width: 16px; height: 16px; flex: none; }
+    .lead { margin-top: 28px; max-width: 62ch; font-size: 18px; color: var(--muted); }
+    .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 20px; border-radius: 10px;
+      font-size: 15px; font-weight: 600; text-decoration: none;
+      border: 1px solid var(--line);
+      transition: transform .15s ease, border-color .15s ease;
     }
-    p.lead {
-      font-size: clamp(17px, 2.4vw, 20px);
-      line-height: 1.6;
-      color: var(--muted);
-      max-width: 52ch;
+    .btn:hover { transform: translateY(-1px); border-color: var(--ink); }
+    .btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+    .btn svg { width: 18px; height: 18px; }
+
+    /* Stats */
+    .stats {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+      background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
     }
-    footer {
-      padding: 24px;
-      text-align: center;
-      font-size: 13px;
-      color: var(--muted);
+    .stat { background: var(--surface); padding: 22px 20px; }
+    .stat b { display: block; font-family: ui-serif, Georgia, serif; font-size: 30px; font-weight: 600; line-height: 1.1; }
+    .stat small { color: var(--muted); font-size: 14px; }
+    @media (max-width: 640px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+
+    /* Sections */
+    section { padding: 80px 0 0; }
+    h2 {
+      font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 28px;
+      display: flex; align-items: center; gap: 14px;
     }
+    h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+    .focus { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 24px;
+    }
+    .card h3 { font-size: 17px; font-weight: 600; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 15px; }
+    .card .num { color: var(--accent); font-size: 13px; font-weight: 700; letter-spacing: 0.08em; margin-bottom: 12px; display: block; }
+    @media (max-width: 640px) { .focus { grid-template-columns: 1fr; } }
+
+    /* Timeline */
+    .timeline { list-style: none; position: relative; }
+    .timeline::before {
+      content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: var(--line);
+    }
+    .job { position: relative; padding: 0 0 36px 40px; }
+    .job:last-child { padding-bottom: 0; }
+    .job::before {
+      content: ""; position: absolute; left: 0; top: 6px;
+      width: 16px; height: 16px; border-radius: 50%;
+      background: var(--bg); border: 2px solid var(--accent);
+    }
+    .job.current::before { background: var(--accent); }
+    .job-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; align-items: baseline; }
+    .job h3 { font-size: 18px; font-weight: 600; }
+    .when { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .org { color: var(--accent); font-weight: 500; font-size: 15px; margin-top: 2px; }
+    .job p { color: var(--muted); margin-top: 10px; font-size: 15px; max-width: 68ch; }
+    .sub { margin-top: 10px; font-size: 14px; color: var(--muted); }
+    .sub strong { color: var(--ink); font-weight: 600; }
+
+    /* Chips */
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+    .chip {
+      background: var(--chip); border-radius: 999px; padding: 7px 14px;
+      font-size: 14px; font-weight: 500;
+    }
+
+    /* Certs */
+    .certs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .cert {
+      display: flex; gap: 14px; align-items: flex-start;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px;
+    }
+    .cert .badge {
+      flex: none; width: 36px; height: 36px; border-radius: 9px;
+      background: var(--accent-soft); color: var(--accent);
+      display: grid; place-items: center; font-size: 12px; font-weight: 700;
+    }
+    .cert b { display: block; font-size: 15px; font-weight: 600; line-height: 1.35; }
+    .cert small { color: var(--muted); font-size: 13px; }
+    @media (max-width: 640px) { .certs { grid-template-columns: 1fr; } }
+
+    /* Contact */
+    .contact {
+      margin-top: 80px; padding: 48px; border-radius: 18px;
+      background: var(--ink); color: var(--bg);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px;
+    }
+    .contact h2 { color: inherit; opacity: .7; margin-bottom: 10px; }
+    .contact h2::after { display: none; }
+    .contact p { font-family: ui-serif, Georgia, serif; font-size: clamp(24px, 3.4vw, 32px); line-height: 1.2; max-width: 22ch; }
+    .contact .btn { background: var(--bg); color: var(--ink); border-color: var(--bg); }
+    @media (max-width: 640px) { .contact { padding: 32px 24px; } }
+
+    footer { padding: 40px 0 48px; color: var(--muted); font-size: 13px; text-align: center; }
   </style>
 </head>
 <body>
-  <main>
-    <div class="card">
-      <div class="mark" aria-hidden="true">FR</div>
-      <div class="eyebrow">Hello, I'm</div>
-      <h1>Farookh Rangrej</h1>
-      <div class="rule"></div>
-      <p class="lead">Welcome to my corner of the internet. More is on the way, so check back soon.</p>
+
+  <nav>
+    <div class="wrap">
+      <a class="brand" href="#top"><span class="mark" aria-hidden="true">FR</span>Farookh Rangrej</a>
+      <ul>
+        <li><a href="#focus">Focus</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#certifications">Certifications</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
     </div>
+  </nav>
+
+  <main class="wrap" id="top">
+
+    <header class="hero">
+      <div class="eyebrow">AI &amp; Cloud Platforms</div>
+      <h1>Farookh Rangrej</h1>
+      <div class="role">Senior Architect, AI &amp; Cloud Platforms at Technology Innovation Institute</div>
+      <div class="meta">
+        <span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+          Abu Dhabi, United Arab Emirates
+        </span>
+        <span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>
+          Manipal Institute of Technology
+        </span>
+      </div>
+      <p class="lead">
+        I design platforms for data and AI. I work with research and engineering teams to build AI products
+        on AWS, Microsoft Azure and Google Cloud: choosing where models are hosted and served, meeting
+        data residency requirements, and building the landing zones, security controls and automation
+        that let teams ship and run these workloads with confidence.
+      </p>
+      <div class="cta">
+        <a class="btn primary" href="https://www.linkedin.com/in/farookh-rangrej/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+          Connect on LinkedIn
+        </a>
+        <a class="btn" href="#experience">View experience</a>
+      </div>
+    </header>
+
+    <div class="stats" role="list">
+      <div class="stat" role="listitem"><b>16 yrs</b><small>in cloud &amp; infrastructure</small></div>
+      <div class="stat" role="listitem"><b>3 clouds</b><small>AWS · Azure · Google Cloud</small></div>
+      <div class="stat" role="listitem"><b>5</b><small>organisations in the UAE</small></div>
+      <div class="stat" role="listitem"><b>8</b><small>professional certifications</small></div>
+    </div>
+
+    <section id="focus">
+      <h2>What I focus on</h2>
+      <div class="focus">
+        <div class="card">
+          <span class="num">01</span>
+          <h3>Platforms for AI &amp; data</h3>
+          <p>Architecting secure, high-performance cloud platforms for AI research and products, including model hosting, inference and MLOps.</p>
+        </div>
+        <div class="card">
+          <span class="num">02</span>
+          <h3>Multi-cloud governance</h3>
+          <p>Enterprise-scale landing zones and centralised governance across AWS, Azure and GCP, built for security, compliance and efficiency.</p>
+        </div>
+        <div class="card">
+          <span class="num">03</span>
+          <h3>AI &amp; cloud security</h3>
+          <p>Securing AI workloads with cloud security posture management, Check Point CloudGuard and well-designed security controls.</p>
+        </div>
+        <div class="card">
+          <span class="num">04</span>
+          <h3>Migration &amp; modernisation</h3>
+          <p>Cloud business cases, data-centre exit plans, disaster recovery and DevOps pipelines that move enterprises to the cloud smoothly.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <h2>Experience</h2>
+      <ol class="timeline">
+        <li class="job current">
+          <div class="job-head">
+            <h3>Senior Architect, AI &amp; Cloud Platforms</h3>
+            <span class="when">Sep 2024 – Present</span>
+          </div>
+          <div class="org">Technology Innovation Institute (TII) · Abu Dhabi</div>
+          <p>Designing platforms for data and AI projects at TII and contributing to AI initiatives across TII and the Advanced Technology Research Council (ATRC), including AI assistants that people use inside the applications where they already work.</p>
+          <div class="sub"><strong>Senior Cloud Architect</strong> (Oct 2026 – Present) · <strong>Cloud Solutions Architect</strong> (Sep 2024 – Sep 2026), leading the cloud practice for AWS, Azure and GCP.</div>
+        </li>
+        <li class="job">
+          <div class="job-head">
+            <h3>Cloud Solutions Architect</h3>
+            <span class="when">Jun 2022 – Sep 2024</span>
+          </div>
+          <div class="org">Core42 (G42 Cloud, UAE National Cloud) · Abu Dhabi</div>
+          <p>Pre-sales solutions architect for cloud and infrastructure, supporting national-level cloud transformation for UAE government entities: cloud migration, disaster recovery, application modernisation and SAP implementations.</p>
+        </li>
+        <li class="job">
+          <div class="job-head">
+            <h3>Solutions Architect, Cloud &amp; Infrastructure Services</h3>
+            <span class="when">Jul 2021 – Jun 2022</span>
+          </div>
+          <div class="org">Wipro · Dubai</div>
+          <p>Led Al-Futtaim's migration to Microsoft Azure end to end: cloud assessment and business case, landing zone design, CI/CD, disaster recovery and the data-centre exit plan.</p>
+        </li>
+        <li class="job">
+          <div class="job-head">
+            <h3>Cloud Solution Architect</h3>
+            <span class="when">Jul 2014 – Jun 2021</span>
+          </div>
+          <div class="org">Accelya Group · Dubai</div>
+          <p>Guided the migration of services to Azure, AWS and Oracle Cloud, designed high-availability public, private and hybrid environments, and ran the Accelya data analytics platform on an AWS data lake.</p>
+        </li>
+        <li class="job">
+          <div class="job-head">
+            <h3>Technical Consultant</h3>
+            <span class="when">Dec 2010 – Jul 2014</span>
+          </div>
+          <div class="org">Emirates Airline · Dubai</div>
+          <p>Part of the team running emirates.com across hybrid data centres. Helped certify the first workloads on AWS for Emirates Group IT, alongside Oracle database and middleware administration.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section id="skills">
+      <h2>Skills &amp; technologies</h2>
+      <div class="chips">
+        <span class="chip">AWS</span>
+        <span class="chip">Microsoft Azure</span>
+        <span class="chip">Google Cloud</span>
+        <span class="chip">Oracle Cloud</span>
+        <span class="chip">MLOps</span>
+        <span class="chip">AI Infrastructure</span>
+        <span class="chip">Cloud Security</span>
+        <span class="chip">CSPM</span>
+        <span class="chip">Check Point CloudGuard</span>
+        <span class="chip">Landing Zones</span>
+        <span class="chip">Cloud Governance</span>
+        <span class="chip">Terraform</span>
+        <span class="chip">Kubernetes</span>
+        <span class="chip">CI/CD &amp; DevOps</span>
+        <span class="chip">Cloud Migration</span>
+        <span class="chip">Disaster Recovery</span>
+        <span class="chip">Data Residency</span>
+        <span class="chip">Pre-Sales &amp; RFPs</span>
+        <span class="chip">Oracle Database</span>
+      </div>
+    </section>
+
+    <section id="certifications">
+      <h2>Certifications</h2>
+      <div class="certs">
+        <div class="cert"><span class="badge">CSA</span><div><b>Certificate of Cloud Security Knowledge (CCSK v4)</b><small>Cloud Security Alliance · 2023</small></div></div>
+        <div class="cert"><span class="badge">MS</span><div><b>Azure Solutions Architect Expert</b><small>Microsoft · 2020</small></div></div>
+        <div class="cert"><span class="badge">AWS</span><div><b>AWS Certified Solutions Architect – Professional</b><small>Amazon Web Services · 2019</small></div></div>
+        <div class="cert"><span class="badge">AWS</span><div><b>AWS Certified Solutions Architect – Associate</b><small>Amazon Web Services · 2018</small></div></div>
+        <div class="cert"><span class="badge">P2</span><div><b>PRINCE2® Practitioner</b><small>AXELOS · 2018</small></div></div>
+        <div class="cert"><span class="badge">ITIL</span><div><b>ITIL® Foundation in IT Service Management</b><small>EXIN · 2014</small></div></div>
+        <div class="cert"><span class="badge">ORA</span><div><b>Oracle Certified Professional, 11g DBA</b><small>Oracle · 2013</small></div></div>
+        <div class="cert"><span class="badge">ORA</span><div><b>Oracle Certified Professional, 10g DBA</b><small>Oracle · 2010</small></div></div>
+      </div>
+    </section>
+
+    <div class="contact" id="contact">
+      <div>
+        <h2>Get in touch</h2>
+        <p>Building something with AI or the cloud? Let's talk.</p>
+      </div>
+      <a class="btn" href="https://www.linkedin.com/in/farookh-rangrej/" target="_blank" rel="noopener">Message me on LinkedIn →</a>
+    </div>
+
   </main>
-  <footer>&copy; <span id="y">2026</span> Farookh Rangrej</footer>
+
+  <footer>&copy; <span id="y">2026</span> Farookh Rangrej · Abu Dhabi</footer>
   <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
 </body>
 </html>
