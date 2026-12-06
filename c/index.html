@@ -42,7 +42,7 @@ h1 i{display:inline-block;width:7px;height:7px;background:var(--acc);margin-left
     Save contact
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg>
   </a>
-  <p class="st" id="st">Opening contact…</p>
+  <p class="st" data-save-hint>Adds me to your contacts</p>
   <div class="two">
     <a href="https://wa.me/971528325607?text=Hi%20Farookh%2C%20we%20met%20at%20GITEX.%20" target="_blank" rel="noopener" data-goatcounter-click="c-whatsapp">WhatsApp</a>
     <a href="https://www.linkedin.com/in/farookh-rangrej/" target="_blank" rel="noopener" data-goatcounter-click="c-linkedin">LinkedIn</a>
@@ -51,18 +51,14 @@ h1 i{display:inline-block;width:7px;height:7px;background:var(--acc);margin-left
 </main>
 <script>
 {
-  const vcf = document.getElementById('save').href, st = document.getElementById('st');
-  const inApp = /FBAN|FBAV|Instagram|LinkedInApp|Line\/|Snapchat|; wv\)/i.test(navigator.userAgent);
-  if (inApp) { document.getElementById('inapp').classList.add('on'); st.textContent = 'Tap Save contact'; }
-  let done = false;
-  try { done = sessionStorage.getItem('c-opened') === '1'; } catch (e) {}
-  if (!inApp && !done) {
-    try { sessionStorage.setItem('c-opened', '1'); } catch (e) {}
-    setTimeout(() => { location.href = vcf; }, 150);
-    setTimeout(() => { st.textContent = "Didn't open? Tap Save contact"; }, 2500);
-  } else if (!inApp) {
-    st.textContent = 'Tap Save contact';
-  }
+  if (/FBAN|FBAV|Instagram|LinkedInApp|Line\/|Snapchat|; wv\)/i.test(navigator.userAgent)) document.getElementById('inapp').classList.add('on');
+}
+</script>
+<script>
+{
+  const a = /Android/i.test(navigator.userAgent), i = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const t = a ? 'Then open the downloaded file to add it to Contacts' : i ? 'Opens your contacts · tap Create New Contact' : 'Adds me to your contacts · iPhone & Android';
+  document.querySelectorAll('[data-save-hint]').forEach(el => el.textContent = t);
 }
 </script>
 </body>
