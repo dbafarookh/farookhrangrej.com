@@ -9,6 +9,12 @@
 <meta property="og:title" content="Farookh Rangrej · Contact card">
 <meta property="og:description" content="Senior Architect, AI &amp; Cloud Platforms, Technology Innovation Institute. Tap to save the contact.">
 <meta property="og:url" content="https://farookhrangrej.com/card/">
+<meta property="og:type" content="profile">
+<meta property="og:image" content="https://farookhrangrej.com/card/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="hero.jpg">
 <meta name="theme-color" content="#0b0c0c">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b0c0c'/%3E%3Ctext x='10' y='46' font-family='Arial Narrow,Arial' font-weight='700' font-size='36' fill='%23e8e8df'%3EFR%3C/text%3E%3Crect x='48' y='38' width='8' height='8' fill='%23ff6b4a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,10 +38,22 @@ a{color:inherit;text-decoration:none}
 .row{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--mute);padding-bottom:16px;border-bottom:1px solid var(--line)}
 .acc{color:var(--acc)}
 
-.id{display:flex;align-items:center;gap:18px;margin:34px 0 22px}
-.mark{flex:none;width:76px;height:76px;border:1px solid var(--line);display:grid;place-items:center;font:700 34px/1 var(--disp);letter-spacing:-.03em;position:relative}
-.mark i{position:absolute;width:6px;height:6px;background:var(--acc);right:17px;bottom:24px}
-h1{font:700 clamp(54px,17vw,84px)/.86 var(--disp);text-transform:uppercase;letter-spacing:-.01em}
+.hero{position:relative;margin:calc(-1 * (env(safe-area-inset-top) + 28px)) -20px 18px;aspect-ratio:1/1.02;overflow:hidden;background:#1a1b1b}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 20%;animation:zoom 14s ease-out both}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,12,12,.7) 0,rgba(11,12,12,0) 22%,rgba(11,12,12,0) 45%,rgba(11,12,12,.85) 78%,var(--bg) 100%)}
+.hero .top{position:absolute;z-index:1;left:20px;right:20px;top:calc(env(safe-area-inset-top) + 20px);display:flex;justify-content:space-between;color:var(--ink)}
+.hero h1{position:absolute;z-index:1;left:20px;right:20px;bottom:6px}
+@keyframes zoom{from{transform:scale(1.08)}to{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.hero img{animation:none}}
+h1{font:700 clamp(54px,17vw,84px)/.86 var(--disp);text-transform:uppercase;letter-spacing:-.01em;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tags span{font:400 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:7px 9px;border:1px solid var(--line);color:var(--mute)}
+.focus{margin-top:34px}
+.focus ol{list-style:none;margin:12px 0 18px;border-top:1px solid var(--line)}
+.focus li{display:grid;grid-template-columns:34px 1fr;padding:14px 0;border-bottom:1px solid var(--line)}
+.focus li i{font:400 11px/1.9 var(--mono);color:var(--acc);font-style:normal}
+.focus li b{display:block;font-weight:500}
+.focus li span{color:var(--mute);font-size:14.5px}
 h1 .dot{display:inline-block;width:.13em;height:.13em;background:var(--acc);margin-left:.05em}
 .role{margin-bottom:28px}
 .role b{display:block;font-weight:500;font-size:17px}
@@ -72,7 +90,7 @@ details.share summary::-webkit-details-marker{display:none}
 details.share summary::after{content:"+";font:400 20px/1 var(--mono);color:var(--acc)}
 details.share[open] summary::after{content:"–"}
 .qr{padding:0 22px 22px;text-align:center}
-.qr svg{width:100%;max-width:300px;height:auto;display:block;margin:0 auto;border-radius:6px}
+.qr img{width:100%;max-width:300px;height:auto;display:block;margin:0 auto;border-radius:12px}
 .qr p{color:var(--dim);margin-top:12px}
 .qr button{margin-top:14px;background:none;border:0;color:var(--ink);cursor:pointer}
 
@@ -83,18 +101,15 @@ footer a:hover{color:var(--ink)}
 </head>
 <body>
 <main class="card">
-  <div class="row">
-    <span class="mono"><span class="acc">+</span>&nbsp;&nbsp;Contact card</span>
-    <span class="mono">Abu Dhabi · UAE</span>
-  </div>
-
-  <div class="id">
-    <div class="mark" aria-hidden="true">FR<i></i></div>
+  <header class="hero">
+    <img src="hero.jpg" alt="Farookh Rangrej speaking on stage" width="800" height="800" fetchpriority="high">
+    <div class="top mono"><span><span class="acc">+</span>&nbsp;&nbsp;Contact card</span><span>Abu Dhabi · UAE</span></div>
     <h1>Farookh<br>Rangrej<span class="dot"></span></h1>
-  </div>
+  </header>
   <div class="role">
     <b>Senior Architect, AI &amp; Cloud Platforms</b>
     <span>Technology Innovation Institute</span>
+    <div class="tags"><span>16 yrs</span><span>AWS</span><span>Azure</span><span>Google Cloud</span><span>AI platforms</span></div>
   </div>
 
   <a class="save" href="farookh-rangrej.vcf" download data-goatcounter-click="save-contact" data-goatcounter-title="Save contact">
@@ -127,6 +142,17 @@ footer a:hover{color:var(--ink)}
     </a>
   </nav>
 
+  <section class="focus">
+    <div class="mono">What I work on</div>
+    <ol>
+      <li><i>01</i><div><b>AI platforms</b><span>Where models are hosted, inference, MLOps and assistants.</span></div></li>
+      <li><i>02</i><div><b>Multi-cloud landing zones</b><span>Governed foundations on AWS, Azure and GCP, as code.</span></div></li>
+      <li><i>03</i><div><b>AI &amp; cloud security</b><span>Guardrails, posture management and in-country data.</span></div></li>
+      <li><i>04</i><div><b>Migration &amp; modernisation</b><span>Data-centre exits, DR and delivery pipelines.</span></div></li>
+    </ol>
+    <a class="brk" href="https://farookhrangrej.com/" data-goatcounter-click="see-work">See my work</a>
+  </section>
+
   <section class="back">
     <div class="mono">Swap details</div>
     <p>Want me to have yours too? Send me a quick note and I'll follow up after the event.</p>
@@ -136,8 +162,7 @@ footer a:hover{color:var(--ink)}
   <details class="share">
     <summary><span class="mono">Share this card</span></summary>
     <div class="qr">
-      <svg role="img" aria-label="QR code for this card" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h33v33H0z"/><path stroke="#0b0c0c" d="M2 2.5h7m3 0h1m4 0h5m2 0h7M2 3.5h1m5 0h1m2 0h3m5 0h1m4 0h1m5 0h1M2 4.5h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h1m1 0h1m1 0h2m2 0h1m1 0h3m1 0h1M2 5.5h1m1 0h3m1 0h1m1 0h1m2 0h1m5 0h1m1 0h1m2 0h1m1 0h3m1 0h1M2 6.5h1m1 0h3m1 0h1m1 0h2m3 0h3m2 0h3m1 0h1m1 0h3m1 0h1M2 7.5h1m5 0h1m1 0h1m1 0h1m1 0h4m1 0h2m1 0h1m1 0h1m5 0h1M2 8.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M10 9.5h6m6 0h1M2 10.5h1m1 0h5m2 0h2m3 0h4m4 0h5M4 11.5h1m2 0h1m1 0h5m4 0h9m3 0h1M2 12.5h2m1 0h2m1 0h2m2 0h3m2 0h3m4 0h2M2 13.5h1m3 0h1m9 0h2m3 0h1m2 0h2m1 0h1m1 0h1M3 14.5h1m3 0h3m1 0h3m3 0h3m2 0h1m4 0h2M2 15.5h3m1 0h2m1 0h1m1 0h6m1 0h9m3 0h1M2 16.5h1m1 0h3m1 0h1m1 0h1m2 0h6m3 0h3m2 0h2M2 17.5h2m1 0h1m5 0h1m1 0h3m2 0h1m2 0h2m1 0h1m1 0h1m2 0h1M4 18.5h1m1 0h5m2 0h2m1 0h1m1 0h3m4 0h1m1 0h2M2 19.5h2m1 0h2m2 0h1m3 0h2m4 0h8m1 0h1m1 0h1M2 20.5h1m1 0h1m3 0h1m3 0h1m4 0h3m3 0h4m1 0h1M2 21.5h1m1 0h1m5 0h2m1 0h2m1 0h1m1 0h1m2 0h3m2 0h1m2 0h1M2 22.5h1m3 0h4m2 0h2m5 0h1m1 0h6m1 0h3M10 23.5h1m2 0h1m1 0h2m3 0h1m1 0h1m3 0h5M2 24.5h7m5 0h4m1 0h4m1 0h1m1 0h3M2 25.5h1m5 0h1m1 0h4m1 0h1m1 0h2m2 0h2m3 0h1m3 0h1M2 26.5h1m1 0h3m1 0h1m1 0h1m1 0h2m2 0h2m1 0h1m2 0h5m1 0h2M2 27.5h1m1 0h3m1 0h1m1 0h2m1 0h1m4 0h1m1 0h2m5 0h4M2 28.5h1m1 0h3m1 0h1m1 0h4m2 0h2m2 0h1m3 0h6M2 29.5h1m5 0h1m2 0h1m1 0h1m1 0h2m5 0h2m3 0h1m1 0h1M2 30.5h7m1 0h1m2 0h1m1 0h1m1 0h3m1 0h1m1 0h4m1 0h1"/></svg>
-
+      <img src="qr.png" alt="QR code for this card" width="720" height="720" loading="lazy">
       <p class="mono">Scan with the phone camera</p>
       <button class="brk" type="button" id="native-share" hidden>Send the link</button>
     </div>
