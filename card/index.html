@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Farookh Rangrej · Contact card</title>
+<meta name="description" content="Save Farookh Rangrej's contact: Senior Architect, AI &amp; Cloud Platforms, Technology Innovation Institute.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Farookh Rangrej · Contact card">
+<meta property="og:description" content="Senior Architect, AI &amp; Cloud Platforms, Technology Innovation Institute. Tap to save the contact.">
+<meta property="og:url" content="https://farookhrangrej.com/card/">
+<meta name="theme-color" content="#0b0c0c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b0c0c'/%3E%3Ctext x='10' y='46' font-family='Arial Narrow,Arial' font-weight='700' font-size='36' fill='%23e8e8df'%3EFR%3C/text%3E%3Crect x='48' y='38' width='8' height='8' fill='%23ff6b4a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0c0c;--ink:#e8e8df;--mute:#a3a39a;--dim:#6f6f69;
+  --line:rgba(232,232,223,.12);--acc:#ff6b4a;
+  --disp:"Barlow Condensed","Arial Narrow",Impact,sans-serif;
+  --body:"DM Sans",system-ui,-apple-system,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--body);-webkit-font-smoothing:antialiased;min-height:100vh;min-height:100dvh}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:1px solid var(--acc);outline-offset:4px}
+.mono{font:400 11.5px/1.6 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.card{max-width:480px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 28px) 20px calc(env(safe-area-inset-bottom) + 36px)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--mute);padding-bottom:16px;border-bottom:1px solid var(--line)}
+.acc{color:var(--acc)}
+
+.id{display:flex;align-items:center;gap:18px;margin:34px 0 22px}
+.mark{flex:none;width:76px;height:76px;border:1px solid var(--line);display:grid;place-items:center;font:700 34px/1 var(--disp);letter-spacing:-.03em;position:relative}
+.mark i{position:absolute;width:6px;height:6px;background:var(--acc);right:17px;bottom:24px}
+h1{font:700 clamp(54px,17vw,84px)/.86 var(--disp);text-transform:uppercase;letter-spacing:-.01em}
+h1 .dot{display:inline-block;width:.13em;height:.13em;background:var(--acc);margin-left:.05em}
+.role{margin-bottom:28px}
+.role b{display:block;font-weight:500;font-size:17px}
+.role span{color:var(--mute);font-size:15px}
+
+.save{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:20px 22px;background:var(--acc);color:#0b0c0c;font:600 26px/1 var(--disp);text-transform:uppercase;letter-spacing:.02em;border:0;cursor:pointer;transition:transform .15s}
+.save:active{transform:scale(.985)}
+.save svg{width:24px;height:24px}
+.hint{color:var(--dim);margin:10px 0 30px}
+
+.list{border-top:1px solid var(--line)}
+.item{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 12px;padding:16px 2px;border-bottom:1px solid var(--line)}
+.item .k{color:var(--dim);grid-column:1}
+.item .v{grid-column:1;font-size:16.5px;overflow-wrap:anywhere}
+.item .go{grid-column:2;grid-row:1/3;color:var(--mute);font-size:18px;transition:color .2s,transform .2s}
+.item:hover .go,.item:active .go{color:var(--acc);transform:translate(2px,-2px)}
+
+.back{margin-top:34px;padding:22px;border:1px solid var(--line)}
+.back p{color:var(--mute);font-size:15px;margin:8px 0 14px}
+.brk{display:inline-flex;gap:.5em;font:500 14px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:4px 0}
+.brk::before{content:"[";color:var(--acc)}
+.brk::after{content:"]";color:var(--acc)}
+.brk:hover{color:var(--acc)}
+
+details.share{margin-top:14px;border:1px solid var(--line)}
+details.share summary{list-style:none;cursor:pointer;padding:18px 22px;display:flex;justify-content:space-between;align-items:center}
+details.share summary::-webkit-details-marker{display:none}
+details.share summary::after{content:"+";font:400 20px/1 var(--mono);color:var(--acc)}
+details.share[open] summary::after{content:"–"}
+.qr{padding:0 22px 22px;text-align:center}
+.qr svg{width:100%;max-width:300px;height:auto;display:block;margin:0 auto;border-radius:6px}
+.qr p{color:var(--dim);margin-top:12px}
+.qr button{margin-top:14px;background:none;border:0;color:var(--ink);cursor:pointer}
+
+footer{margin-top:34px;display:flex;justify-content:space-between;color:var(--dim)}
+footer a:hover{color:var(--ink)}
+</style>
+
+</head>
+<body>
+<main class="card">
+  <div class="row">
+    <span class="mono"><span class="acc">+</span>&nbsp;&nbsp;Contact card</span>
+    <span class="mono">Abu Dhabi · UAE</span>
+  </div>
+
+  <div class="id">
+    <div class="mark" aria-hidden="true">FR<i></i></div>
+    <h1>Farookh<br>Rangrej<span class="dot"></span></h1>
+  </div>
+  <div class="role">
+    <b>Senior Architect, AI &amp; Cloud Platforms</b>
+    <span>Technology Innovation Institute</span>
+  </div>
+
+  <a class="save" href="farookh-rangrej.vcf" download data-goatcounter-click="save-contact" data-goatcounter-title="Save contact">
+    Save contact
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg>
+  </a>
+  <p class="mono hint">Adds me to your phone's contacts · iPhone &amp; Android</p>
+
+  <nav class="list" aria-label="Contact details">
+    <a class="item" href="https://www.linkedin.com/in/farookh-rangrej/" target="_blank" rel="noopener" data-goatcounter-click="linkedin">
+      <span class="mono k">LinkedIn</span><span class="v">in/farookh-rangrej</span><span class="go">↗</span>
+    </a>
+    <a class="item" href="mailto:farookh.rangrej@tii.ae" data-goatcounter-click="email-work">
+      <span class="mono k">Work email</span><span class="v">farookh.rangrej@tii.ae</span><span class="go">↗</span>
+    </a>
+    <a class="item" href="mailto:farookh123@gmail.com" data-goatcounter-click="email-personal">
+      <span class="mono k">Personal email</span><span class="v">farookh123@gmail.com</span><span class="go">↗</span>
+    </a>
+    <a class="item" href="tel:+971528325607" data-goatcounter-click="phone"><span class="mono k">Phone</span><span class="v">+971 52 832 5607</span><span class="go">↗</span></a>
+    <a class="item" href="https://wa.me/971528325607" target="_blank" rel="noopener" data-goatcounter-click="whatsapp"><span class="mono k">WhatsApp</span><span class="v">Message me</span><span class="go">↗</span></a>
+    <a class="item" href="https://farookhrangrej.com/" data-goatcounter-click="website">
+      <span class="mono k">Website</span><span class="v">farookhrangrej.com</span><span class="go">↗</span>
+    </a>
+  </nav>
+
+  <section class="back">
+    <div class="mono">Swap details</div>
+    <p>Want me to have yours too? Send me a quick note and I'll follow up after the event.</p>
+    <a class="brk" href="mailto:farookh123@gmail.com?subject=Nice%20to%20meet%20you&amp;body=Hi%20Farookh%2C%0A%0AGreat%20to%20meet%20you.%20Here%20are%20my%20details%3A%0A%0AName%3A%20%0ACompany%3A%20%0ARole%3A%20%0APhone%3A%20%0ALinkedIn%3A%20%0A" data-goatcounter-click="share-back">Send me your details</a>
+  </section>
+
+  <details class="share">
+    <summary><span class="mono">Share this card</span></summary>
+    <div class="qr">
+      <svg role="img" aria-label="QR code for this card" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h33v33H0z"/><path stroke="#0b0c0c" d="M2 2.5h7m3 0h1m4 0h5m2 0h7M2 3.5h1m5 0h1m2 0h3m5 0h1m4 0h1m5 0h1M2 4.5h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h1m1 0h1m1 0h2m2 0h1m1 0h3m1 0h1M2 5.5h1m1 0h3m1 0h1m1 0h1m2 0h1m5 0h1m1 0h1m2 0h1m1 0h3m1 0h1M2 6.5h1m1 0h3m1 0h1m1 0h2m3 0h3m2 0h3m1 0h1m1 0h3m1 0h1M2 7.5h1m5 0h1m1 0h1m1 0h1m1 0h4m1 0h2m1 0h1m1 0h1m5 0h1M2 8.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M10 9.5h6m6 0h1M2 10.5h1m1 0h5m2 0h2m3 0h4m4 0h5M4 11.5h1m2 0h1m1 0h5m4 0h9m3 0h1M2 12.5h2m1 0h2m1 0h2m2 0h3m2 0h3m4 0h2M2 13.5h1m3 0h1m9 0h2m3 0h1m2 0h2m1 0h1m1 0h1M3 14.5h1m3 0h3m1 0h3m3 0h3m2 0h1m4 0h2M2 15.5h3m1 0h2m1 0h1m1 0h6m1 0h9m3 0h1M2 16.5h1m1 0h3m1 0h1m1 0h1m2 0h6m3 0h3m2 0h2M2 17.5h2m1 0h1m5 0h1m1 0h3m2 0h1m2 0h2m1 0h1m1 0h1m2 0h1M4 18.5h1m1 0h5m2 0h2m1 0h1m1 0h3m4 0h1m1 0h2M2 19.5h2m1 0h2m2 0h1m3 0h2m4 0h8m1 0h1m1 0h1M2 20.5h1m1 0h1m3 0h1m3 0h1m4 0h3m3 0h4m1 0h1M2 21.5h1m1 0h1m5 0h2m1 0h2m1 0h1m1 0h1m2 0h3m2 0h1m2 0h1M2 22.5h1m3 0h4m2 0h2m5 0h1m1 0h6m1 0h3M10 23.5h1m2 0h1m1 0h2m3 0h1m1 0h1m3 0h5M2 24.5h7m5 0h4m1 0h4m1 0h1m1 0h3M2 25.5h1m5 0h1m1 0h4m1 0h1m1 0h2m2 0h2m3 0h1m3 0h1M2 26.5h1m1 0h3m1 0h1m1 0h1m1 0h2m2 0h2m1 0h1m2 0h5m1 0h2M2 27.5h1m1 0h3m1 0h1m1 0h2m1 0h1m4 0h1m1 0h2m5 0h4M2 28.5h1m1 0h3m1 0h1m1 0h4m2 0h2m2 0h1m3 0h6M2 29.5h1m5 0h1m2 0h1m1 0h1m1 0h2m5 0h2m3 0h1m1 0h1M2 30.5h7m1 0h1m2 0h1m1 0h1m1 0h3m1 0h1m1 0h4m1 0h1"/></svg>
+
+      <p class="mono">Scan with the phone camera</p>
+      <button class="brk" type="button" id="native-share" hidden>Send the link</button>
+    </div>
+  </details>
+
+  <footer class="mono">
+    <span>© 2026 Farookh Rangrej</span>
+    <a href="https://farookhrangrej.com/">Full profile ↗</a>
+  </footer>
+</main>
+<script>
+{
+  const b = document.getElementById('native-share');
+  if (navigator.share) {
+    b.hidden = false;
+    b.addEventListener('click', () => navigator.share({title: 'Farookh Rangrej', text: 'Senior Architect, AI &amp; Cloud Platforms, Technology Innovation Institute', url: 'https://farookhrangrej.com/card/'}).catch(() => {}));
+  }
+}
+</script>
+</body>
+</html>
