@@ -413,40 +413,21 @@ footer a:hover{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){.js .rail .job{opacity:1;transform:none}.say .big .w{color:var(--ink)}.nowb .nv::after{animation:none}.phd .badge::before,.contact .av{animation:none}.js .path .stop{opacity:1;transform:none}.path::after{transform:scaleX(1)}}
 @media (max-width:620px){.net{opacity:.45}}
 
-/* contact QR: side tab + panel */
-.qr-tab{position:fixed;z-index:50;left:0;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:12px;padding:16px 10px;background:var(--acc);color:#0b0c0c;border:0;cursor:pointer;font:500 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;box-shadow:0 8px 30px rgba(0,0,0,.35);transition:padding .2s}
-.qr-tab:hover{padding-left:16px}
-.qr-tab svg{width:22px;height:22px}
-.qr-tab span{writing-mode:vertical-rl;transform:rotate(180deg)}
-dialog.qr-pop{margin:auto;border:1px solid var(--line);background:#121313;color:var(--ink);padding:0;width:min(400px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto}
-dialog.qr-pop::backdrop{background:rgba(5,6,6,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-dialog.qr-pop[open]{animation:qrin .25s ease-out}
-@keyframes qrin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.qr-pop .hd{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line);color:var(--mute)}
-.qr-pop .x{background:none;border:0;color:var(--ink);font:400 26px/1 var(--body);cursor:pointer;padding:0 4px}
-.qr-pop .bd{padding:22px 20px 20px;text-align:center}
-.qr-pop .who{display:flex;align-items:center;gap:14px;text-align:left;margin-bottom:18px}
-.qr-pop .who img{flex:none;width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid var(--acc)}
-.qr-pop .who b{display:block;font:700 26px/1 var(--disp);text-transform:uppercase;letter-spacing:.01em}
-.qr-pop .who small{color:var(--mute);font-size:13.5px}
-.qr-pop .code{display:block;width:100%;height:auto;aspect-ratio:1;max-width:280px;margin:0 auto;border-radius:14px;background:#fff}
-.qr-pop .hint{color:var(--dim);margin:12px 0 18px}
-.qr-pop .seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);margin:0 auto 14px;max-width:280px}
-.qr-pop .seg button{background:none;border:0;color:var(--mute);font:inherit;letter-spacing:inherit;text-transform:inherit;padding:10px 6px;cursor:pointer}
-.qr-pop .seg button[aria-selected="true"]{background:var(--ink);color:#0b0c0c}
-.qr-pop .acts{display:grid;gap:8px}
-.qr-pop .acts a{display:flex;align-items:center;justify-content:center;gap:10px;padding:14px;border:1px solid var(--line);font:600 19px/1 var(--disp);text-transform:uppercase;letter-spacing:.03em;transition:border-color .2s}
-.qr-pop .acts a:hover{border-color:var(--ink)}
-.qr-pop .acts a.pri{background:var(--acc);color:#0b0c0c;border-color:var(--acc)}
-.qr-pop .savehint{color:var(--dim);font-size:10.5px;margin:2px 0 4px}
-.qr-pop .acts .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.qr-pop .acts svg{width:18px;height:18px;flex:none}
+/* direct contact dock */
+.dock{position:fixed;z-index:50;left:0;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:1px;background:var(--line);box-shadow:0 8px 30px rgba(0,0,0,.35)}
+.dock .dk{position:relative;display:flex;align-items:center;gap:12px;padding:14px;background:#141515;color:var(--ink);overflow:hidden;width:50px;transition:width .3s cubic-bezier(.2,.7,.2,1),background .2s,color .2s;white-space:nowrap}
+.dock .dk svg{width:22px;height:22px;flex:none}
+.dock .dk span{font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;opacity:0;transition:opacity .2s}
+.dock .dk:hover,.dock .dk:focus-visible{width:150px;background:var(--acc);color:#0b0c0c}
+.dock .dk:hover span,.dock .dk:focus-visible span{opacity:1}
+.dock .wa svg{color:#25d366}.dock .li svg{color:#4a9fe0}
+.dock .dk:hover svg,.dock .dk:focus-visible svg{color:#0b0c0c}
 @media (max-width:760px){
-  .qr-tab{top:auto;bottom:calc(env(safe-area-inset-bottom) + 18px);left:16px;transform:none;flex-direction:row;padding:13px 16px;border-radius:999px}
-  .qr-tab:hover{padding-left:16px}
-  .qr-tab span{writing-mode:horizontal-tb;transform:none}
+  .dock{top:auto;left:50%;bottom:calc(env(safe-area-inset-bottom) + 14px);transform:translateX(-50%);flex-direction:row;border-radius:999px;overflow:hidden}
+  .dock .dk{width:auto;padding:12px 16px;gap:8px}
+  .dock .dk span{opacity:1;font-size:10.5px;letter-spacing:.1em}
+  .dock .dk:hover,.dock .dk:focus-visible{width:auto}
 }
-.qr-pop .acts a.swapl{border:1px dashed rgba(255,107,74,.6);color:var(--acc);font-size:17px}
 </style>
 <script>window.goatcounter={path:function(){return location.pathname||'/'}}</script>
 <script data-goatcounter="https://farookhrangrej.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -687,39 +668,21 @@ dialog.qr-pop[open]{animation:qrin .25s ease-out}
   </section>
 </main>
 
-<button class="qr-tab" type="button" id="qr-open" data-goatcounter-click="qr-panel-open" aria-haspopup="dialog" aria-controls="qr-pop">
-  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3h8v8H3V3Zm2 2v4h4V5H5Zm8-2h8v8h-8V3Zm2 2v4h4V5h-4ZM3 13h8v8H3v-8Zm2 2v4h4v-4H5Zm11-2h2v2h-2v-2Zm-3 0h2v3h-2v-3Zm5 2h3v2h-3v-2Zm-5 3h3v3h-3v-3Zm4 1h2v2h-2v-2Zm2-2h2v4h-2v-4Z"/></svg>
-  <span>QR · Save contact</span>
-</button>
+<nav class="dock" aria-label="Contact Farookh">
+  <a class="dk wa" href="https://wa.me/qr/UADK2J4ZL3ZYL1" target="_blank" rel="noopener" data-goatcounter-click="dock-whatsapp" aria-label="WhatsApp Farookh">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.6a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>
+    <span>WhatsApp</span>
+  </a>
+  <a class="dk li" href="https://www.linkedin.com/in/farookh-rangrej/" target="_blank" rel="noopener" data-goatcounter-click="dock-linkedin" aria-label="Farookh on LinkedIn">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.4 2H3.6A1.6 1.6 0 0 0 2 3.6v16.8A1.6 1.6 0 0 0 3.6 22h16.8a1.6 1.6 0 0 0 1.6-1.6V3.6A1.6 1.6 0 0 0 20.4 2ZM8 19H5V9.5h3V19ZM6.5 8.2a1.7 1.7 0 1 1 0-3.5 1.7 1.7 0 0 1 0 3.5ZM19 19h-3v-4.6c0-1.1 0-2.5-1.5-2.5S12.8 13 12.8 14.3V19h-3V9.5h2.8v1.3a3.1 3.1 0 0 1 2.8-1.5c3 0 3.6 2 3.6 4.6V19Z"/></svg>
+    <span>LinkedIn</span>
+  </a>
+  <a class="dk em" href="mailto:farookh.rangrej@tii.ae?subject=Hello%20Farookh" data-goatcounter-click="dock-email" aria-label="Email Farookh">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m4 7 8 6 8-6"/></svg>
+    <span>Email</span>
+  </a>
+</nav>
 
-<dialog class="qr-pop" id="qr-pop" aria-labelledby="qr-title">
-  <div class="hd mono"><span id="qr-title"><span class="acc">+</span>&nbsp;&nbsp;Contact card</span><button class="x" type="button" id="qr-close" aria-label="Close">×</button></div>
-  <div class="bd">
-    <div class="who">
-      <img src="card/avatar.jpg" alt="" width="56" height="56" loading="lazy">
-      <div><b>Farookh Rangrej</b><small>Senior Architect, AI &amp; Cloud Platforms · TII</small></div>
-    </div>
-    <div class="seg mono" role="tablist" aria-label="QR type">
-      <button type="button" role="tab" id="seg-card" aria-selected="true">Full card</button>
-      <button type="button" role="tab" id="seg-save" data-goatcounter-click="qr-quick-save-tab" aria-selected="false">Quick save</button>
-    </div>
-    <img class="code" id="qr-img" src="card/qr.png" alt="QR code: opens Farookh Rangrej's contact card" width="720" height="720" loading="lazy">
-    <p class="mono hint" id="qr-hint">Scan · opens my card</p>
-    <div class="acts">
-      <a class="pri" href="card/farookh-rangrej.vcf" data-goatcounter-click="panel-save-contact">Save contact
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg></a>
-      <p class="mono savehint" data-save-hint>Adds me to your contacts</p>
-      <div class="two">
-        <a href="https://wa.me/qr/UADK2J4ZL3ZYL1" data-wa target="_blank" rel="noopener" data-goatcounter-click="panel-whatsapp">WhatsApp</a>
-        <a href="https://www.linkedin.com/in/farookh-rangrej/" target="_blank" rel="noopener" data-goatcounter-click="panel-linkedin">LinkedIn</a>
-      </div>
-      <div class="two">
-        <a href="card/qr.png" id="qr-dl" data-goatcounter-click="panel-download-qr" download="farookh-rangrej-qr.png">Download QR</a>
-        <a href="card/" data-goatcounter-click="panel-open-card">Open card</a>
-      </div>
-    </div>
-  </div>
-</dialog>
 
 <footer>
   <div class="wrap mono">
@@ -891,35 +854,6 @@ dialog.qr-pop[open]{animation:qrin .25s ease-out}
   addEventListener('scroll', lite, {passive: true}); lite();
 }
 </script>
-<script>
-{
-  const pop = document.getElementById('qr-pop');
-  const img = document.getElementById('qr-img'), hint = document.getElementById('qr-hint'), dl = document.getElementById('qr-dl');
-  const sc = document.getElementById('seg-card'), ss = document.getElementById('seg-save');
-  const mode = quick => {
-    sc.setAttribute('aria-selected', !quick); ss.setAttribute('aria-selected', quick);
-    img.src = quick ? 'card/qr-save.png' : 'card/qr.png';
-    img.alt = quick ? "QR code: saves Farookh Rangrej's contact straight away" : "QR code: opens Farookh Rangrej's contact card";
-    hint.textContent = quick ? 'Scan · saves my contact straight away' : 'Scan · opens my card';
-    dl.href = img.getAttribute('src'); dl.download = quick ? 'farookh-rangrej-quick-save-qr.png' : 'farookh-rangrej-qr.png';
-  };
-  sc.addEventListener('click', () => mode(false)); ss.addEventListener('click', () => mode(true));
-  const open = () => { mode(location.hash === '#save'); if (!pop.open) pop.showModal(); };
-  document.getElementById('qr-open').addEventListener('click', open);
-  document.getElementById('qr-close').addEventListener('click', () => pop.close());
-  pop.addEventListener('click', e => { if (e.target === pop) pop.close(); });
-  const isPopHash = () => location.hash === '#qr' || location.hash === '#save';
-  pop.addEventListener('close', () => { if (isPopHash()) history.replaceState(null, '', location.pathname); });
-  if (isPopHash()) open();
-  addEventListener('hashchange', () => { if (isPopHash()) open(); });
-}
-</script>
-<script>
-{
-  const a = /Android/i.test(navigator.userAgent), i = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  const t = a ? 'Then open the downloaded file to add it to Contacts' : i ? 'Opens your contacts · tap Create New Contact' : 'Adds me to your contacts · iPhone & Android';
-  document.querySelectorAll('[data-save-hint]').forEach(el => el.textContent = t);
-}
-</script>
+
 </body>
 </html>
