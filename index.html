@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Farookh Rangrej · I build AI that ships</title>
-<meta name="description" content="Farookh Rangrej builds AI products and the secure platforms they run on. Senior Architect, AI & Cloud Platforms at TII in Abu Dhabi, and PhD researcher in AI.">
-<meta property="og:title" content="Farookh Rangrej · I build AI that ships">
-<meta property="og:description" content="AI products and the secure platforms they run on. Senior Architect, AI & Cloud Platforms · PhD researcher in AI · Abu Dhabi.">
+<title>Farookh Rangrej · I build AI people actually use</title>
+<meta name="description" content="Farookh Rangrej turns AI ideas into products people use, and builds the secure platforms they run on. Senior Architect, AI & Cloud Platforms at TII in Abu Dhabi, and PhD researcher in AI.">
+<meta property="og:title" content="Farookh Rangrej · I build AI people actually use">
+<meta property="og:description" content="I turn AI ideas into products people use, and build the secure platforms they run on. Senior Architect, AI & Cloud Platforms at TII · PhD researcher in AI · Abu Dhabi.">
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://farookhrangrej.com/">
 <meta property="og:image" content="https://farookhrangrej.com/card/og.jpg">
@@ -65,7 +65,7 @@ nav .cta::after{content:"";width:6px;height:6px;border-radius:50%;background:var
 .kicker{display:inline-flex;align-items:center;gap:10px;color:var(--mute);padding:8px 12px;border:1px solid var(--line)}
 .kicker::before{content:"";width:7px;height:7px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 0 rgba(61,220,132,.6);animation:ping 2s infinite}
 @keyframes ping{70%{box-shadow:0 0 0 8px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
-h1{font:700 clamp(68px,10.2vw,168px)/.84 var(--disp);letter-spacing:-.025em;text-transform:uppercase;margin-top:26px}
+h1{white-space:nowrap;font:700 clamp(50px,6.5vw,108px)/.88 var(--disp);letter-spacing:-.025em;text-transform:uppercase;margin-top:26px}
 h1 .g{color:var(--grey)}
 .dot{display:inline-block;width:.15em;height:.15em;border-radius:50%;background:var(--acc);margin-left:.04em}
 .nowb{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:28px;font-size:13px}
@@ -171,10 +171,45 @@ h2 .g{color:var(--grey)}
 .eco-g{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
 .eco-g article{background:var(--bg);padding:20px 20px 22px;transition:background .25s}
 .eco-g article:hover{background:var(--panel)}
+.eco-g article.mine{grid-column:1/-1;background:linear-gradient(120deg,rgba(255,107,74,.18),rgba(255,107,74,.03) 70%);border-left:2px solid var(--acc)}
+.eco-g article.mine .mono{display:inline-block;background:var(--acc);color:#0b0c0c;padding:4px 7px}
+.eco-g article.mine h4{font:700 26px/1.05 var(--disp);text-transform:uppercase;margin-top:12px}
+.eco-g article.mine p{color:var(--ink);max-width:640px}
 .eco-g .mono{color:var(--acc);font-size:10.5px}
 .eco-g h4{font:500 19px/1.25 var(--body);margin:8px 0 6px}
 .eco-g p{color:var(--mute);font-size:14.5px;line-height:1.55}
 .eco-n{grid-column:1/-1;color:var(--dim);font-size:12.5px}
+
+/* flagship */
+.flag{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,64px);align-items:center;padding:clamp(28px,4vw,52px);margin-bottom:16px;border:1px solid rgba(255,107,74,.45);background:linear-gradient(135deg,rgba(255,107,74,.12),#111212 45%);overflow:hidden}
+.flag::before{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(rgba(255,107,74,.22),transparent 65%);pointer-events:none}
+.fl-k{display:inline-flex;align-items:center;gap:10px;color:var(--acc)}
+.fl-k i{width:8px;height:8px;border-radius:50%;background:var(--acc);animation:pulse 1.6s ease-in-out infinite}
+.flag h3{font:700 clamp(46px,5vw,80px)/.9 var(--disp);letter-spacing:-.01em;text-transform:uppercase;margin-top:16px}
+.flag h3 span{color:var(--grey)}
+.fl-sub{font:700 clamp(22px,2vw,30px)/1.1 var(--disp);text-transform:uppercase;color:var(--grey);margin-top:10px}
+.fl-txt > p:not(.fl-sub){color:var(--mute);font-size:16.5px;line-height:1.65;margin-top:18px;max-width:560px}
+.flag blockquote{margin-top:20px;padding:14px 0 14px 18px;border-left:2px solid var(--acc);color:var(--ink);font-size:clamp(16px,1.35vw,19px);line-height:1.55;max-width:560px}
+.flag .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
+.flag .tags span{font:400 10.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:8px 9px;border:1px solid var(--line);color:var(--mute)}
+.stack-w{display:grid;grid-template-columns:1fr 64px;gap:8px}
+.stack{position:relative;display:grid;gap:8px;padding-left:26px}
+.sec{position:relative;border:1px solid var(--acc);background:linear-gradient(180deg,rgba(255,107,74,.24),rgba(255,107,74,.06));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px 0;writing-mode:vertical-rl;transform:rotate(180deg)}
+.sec b{font:700 22px/1 var(--disp);text-transform:uppercase;letter-spacing:.06em;color:var(--acc)}
+.sec span{font:400 10.5px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.stack .ly.hub{border-color:rgba(255,107,74,.7);background:linear-gradient(90deg,rgba(255,107,74,.2),rgba(255,107,74,.04))}
+.stack .ly.hub b{color:var(--acc)}
+.stack .ly{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 16px;border:1px solid var(--line);background:rgba(11,12,12,.7);transition:border-color .3s,transform .3s}
+.stack .ly:hover{border-color:var(--ink);transform:translateX(4px)}
+.stack .ly b{white-space:nowrap;font:700 20px/1 var(--disp);text-transform:uppercase;letter-spacing:.02em}
+.stack .ly span{font:400 11px/1.3 var(--mono);letter-spacing:.06em;color:var(--dim);text-align:right}
+.stack .ly.core{border-color:var(--acc);background:linear-gradient(90deg,rgba(255,107,74,.22),rgba(255,107,74,.06));padding:20px 16px}
+.stack .ly.core b{color:var(--acc);font-size:24px}
+.stack .ly.core span{color:var(--ink)}
+.stack::before{content:"";position:absolute;left:8px;top:10px;bottom:10px;width:1px;background:linear-gradient(var(--acc),var(--line))}
+.stack .pl{position:absolute;left:5px;width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 12px var(--acc);animation:rise 3.2s cubic-bezier(.5,0,.5,1) infinite}
+@keyframes rise{from{top:calc(100% - 16px);opacity:0}15%{opacity:1}85%{opacity:1}to{top:8px;opacity:0}}
+@media (prefers-reduced-motion:reduce){.stack .pl,.fl-k i{animation:none}}
 
 /* how */
 .how{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,90px);align-items:start}
@@ -300,6 +335,10 @@ footer a:hover{color:var(--ink)}
   .rail::before{display:none}
   .eco{grid-template-columns:1fr}
   .say-grid{grid-template-columns:1fr}
+  .flag{grid-template-columns:1fr}
+  .stack-w{grid-template-columns:1fr 52px}
+  .stack .ly{flex-direction:column;align-items:flex-start;gap:6px}
+  .stack .ly span{text-align:left}
   .say-ph{max-width:520px}
   .say-ph .fr{aspect-ratio:16/11}
   .prods{grid-template-columns:1fr 1fr}
@@ -429,10 +468,10 @@ dialog.qr-pop[open]{animation:qrin .25s ease-out}
     <canvas class="net" id="net" aria-hidden="true"></canvas>
     <div class="wrap hero-grid">
       <div>
-        <span class="kicker mono">Open to AI conversations · Abu Dhabi</span>
-        <h1>I build AI<br><span class="g">that ships</span><span class="dot"></span></h1>
-        <p class="nowb mono" aria-live="polite"><span class="nl">Now building</span><span class="nv" id="nowv">AI agent platforms</span></p>
-        <p class="who">I'm <b>Farookh Rangrej</b>. I take AI from a whiteboard idea to a <b>product people use every day</b>: agents, copilots and intelligence dashboards, running on <b>secure, sovereign platforms</b> I design myself.</p>
+        <span class="kicker mono">Based in Abu Dhabi · Happy to talk AI</span>
+        <h1>I build AI<br><span class="g">people<br>actually use</span><span class="dot"></span></h1>
+        <p class="nowb mono" aria-live="polite"><span class="nl">Now building</span><span class="nv" id="nowv">an AI platform for a whole organisation</span></p>
+        <p class="who">I'm <b>Farookh Rangrej</b>. I turn AI ideas into <b>working products</b>, like assistants, agents and dashboards that teams use every day. I also build the <b>secure platforms</b> they run on, with data kept in the UAE.</p>
         <p class="role mono">Senior Architect, AI &amp; Cloud Platforms · TII &nbsp;/&nbsp; PhD researcher in AI</p>
         <div class="ctas">
           <a class="btn pri" href="#contact">Let's talk
@@ -443,7 +482,7 @@ dialog.qr-pop[open]{animation:qrin .25s ease-out}
           <div class="stat"><b><i class="cn" data-count="16">16</i><em>+</em></b><span>Years in<br>enterprise tech</span></div>
           <div class="stat"><b data-count="3">3</b><span>Clouds<br>AWS · Azure · GCP</span></div>
           <div class="stat"><b>PhD</b><span>Researcher<br>in AI</span></div>
-          <div class="stat"><b>0<em>→</em>1</b><span>Idea to<br>production</span></div>
+          <div class="stat"><b data-count="6">6</b><span>AI product<br>areas</span></div>
         </div>
       </div>
       <figure class="photo">
@@ -457,119 +496,142 @@ dialog.qr-pop[open]{animation:qrin .25s ease-out}
     <div class="wrap">
       <div class="say-grid">
         <div>
-          <p class="mono acc rv">The promise</p>
-          <p class="big" id="saytxt">Most AI never leaves the demo. Mine goes to production: secure, in‑country, and in the hands of real people.</p>
+          <p class="mono acc rv">What makes me different</p>
+          <p class="big" id="saytxt">Many AI projects stop at a demo. Mine go live: secure, hosted in the UAE, and used by real people every day.</p>
         </div>
         <figure class="say-ph rv">
           <span class="c tl"></span><span class="c br"></span>
           <div class="fr"><img src="img/stage.jpg" alt="Farookh Rangrej presenting to an audience" width="960" height="1200" loading="lazy"></div>
-          <figcaption class="mono">Presenting at ATRC · Abu Dhabi</figcaption>
+          <figcaption class="mono">Presenting · Abu Dhabi</figcaption>
         </figure>
       </div>
       <div class="for rv">
-        <div><b>Research</b><span>AI platforms for scientists at TII and ATRC</span></div>
-        <div><b>Government</b><span>Sovereign cloud and AI for public-sector entities</span></div>
-        <div><b>Enterprise</b><span>Copilots, intelligence and cloud for large organisations</span></div>
+        <div><b>Research</b><span>AI platforms for research scientists and their data</span></div>
+        <div><b>Government</b><span>Secure cloud and AI for government entities, with data kept in the UAE</span></div>
+        <div><b>Enterprise</b><span>AI assistants, dashboards and cloud for large companies</span></div>
       </div>
     </div>
   </section>
 
   <section class="blk" id="build">
     <div class="wrap">
-      <div class="row rv"><span class="mono"><span class="acc">01</span>&nbsp;&nbsp;What I build</span><span class="mono">Idea → product → production</span></div>
+      <div class="row rv"><span class="mono"><span class="acc">01</span>&nbsp;&nbsp;What I build</span><span class="mono">From idea to live product</span></div>
       <div class="head2">
         <h2 class="rv">AI products,<br><span class="g">not slideware.</span></h2>
         <p class="lede rv"><b>I don't stop at the diagram.</b> I design it, build it, put it in front of real users and run it securely. These are the kinds of AI products I build.</p>
       </div>
+      <article class="flag rv">
+        <div class="fl-txt">
+          <span class="mono fl-k"><i></i>Flagship · what I'm building now</span>
+          <h3>One AI platform<br><span>for a whole organisation</span></h3>
+          <p>I'm building the shared platform that lets every team in a large organisation use AI safely. It covers everything underneath an AI app: the cloud and GPU infrastructure, hosted models with reserved capacity, one approved way to deploy, and an AI hub where teams find and publish apps and agents. A security hub watches over every layer.</p>
+          <blockquote>In a few years, most organisations will use AI as routinely as they use email. To get there, they need one trusted place for their data, models and AI apps. That is what I'm building.</blockquote>
+          <div class="tags"><span>AI infrastructure</span><span>Inference &amp; PTUs</span><span>AI hub</span><span>Security hub</span><span>Hosted in the UAE</span></div>
+        </div>
+        <div class="stack-w">
+          <div class="stack" aria-label="Platform layers, from cloud infrastructure at the bottom to the AI hub at the top, with a security hub covering every layer">
+            <div class="ly hub"><b>AI hub</b><span>Approved apps, agents &amp; models in one place</span></div>
+            <div class="ly"><b>Deployment</b><span>One approved path to go live</span></div>
+            <div class="ly"><b>Inference &amp; PTUs</b><span>Hosted models, reserved capacity</span></div>
+            <div class="ly"><b>AI infrastructure</b><span>GPU servers for training &amp; serving</span></div>
+            <div class="ly"><b>Cloud infrastructure</b><span>Networks &amp; Kubernetes, in the UAE</span></div>
+            <div class="ly"><b>Data</b><span>Governed, kept in the UAE</span></div>
+            <i class="pl"></i>
+          </div>
+          <div class="sec" aria-hidden="true"><b>Security hub</b><span>Identity · secrets · monitoring · AI safety rules</span></div>
+        </div>
+      </article>
       <div class="prods">
         <article class="prod big rv"><span class="bl"></span>
           <div class="n mono"><span>01</span><span>Platform</span></div>
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 17.5h7M17.5 14v7"/></svg></span>
           <h3>AI app &amp; agent platforms</h3>
-          <p>One place where teams launch AI apps, dashboards and agents in days instead of months, with sign-in, data access and guardrails built in, so every new idea doesn't start from zero.</p>
-          <div class="tags"><span>AI agents</span><span>LLMs</span><span>Self-service</span><span>Guardrails</span></div>
+          <p>One place where teams launch AI apps, dashboards and agents in days instead of months. Sign-in, data access and safety rules are already built in, so no new idea starts from zero.</p>
+          <div class="tags"><span>AI agents</span><span>Self-service</span><span>Safety built in</span></div>
         </article>
         <article class="prod rv"><span class="bl"></span>
-          <div class="n mono"><span>02</span><span>Copilot</span></div>
+          <div class="n mono"><span>02</span><span>Assistant</span></div>
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5h16v11H8l-4 4V5Z"/><path d="M8 10h8M8 13h5"/></svg></span>
-          <h3>Enterprise AI copilots</h3>
-          <p>Assistants that understand business systems like procurement and finance, and answer questions in plain language instead of ten screens.</p>
-          <div class="tags"><span>Copilot</span><span>ERP</span><span>Automation</span></div>
+          <h3>AI assistants for business systems</h3>
+          <p>Ask a question in plain English and get the answer from systems like procurement and finance, instead of clicking through ten screens.</p>
+          <div class="tags"><span>Procurement</span><span>Finance</span><span>Plain English</span></div>
         </article>
         <article class="prod rv"><span class="bl"></span>
-          <div class="n mono"><span>03</span><span>AIOps</span></div>
+          <div class="n mono"><span>03</span><span>Operations</span></div>
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="5" cy="12" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="19" cy="19" r="2"/><path d="M7 11l10-5M7 13l10 5"/></svg></span>
-          <h3>Network &amp; security intelligence</h3>
-          <p>A live view across cloud networks and firewalls, with an AI assistant that explains what's happening and traces problems end to end.</p>
-          <div class="tags"><span>Cloud</span><span>Security</span><span>AI assistant</span></div>
+          <h3>AI for network &amp; security teams</h3>
+          <p>One live view of cloud networks and firewalls, with an AI assistant that explains what is happening and finds where a problem starts.</p>
+          <div class="tags"><span>Cloud</span><span>Firewalls</span><span>AI assistant</span></div>
         </article>
         <article class="prod rv"><span class="bl"></span>
-          <div class="n mono"><span>04</span><span>Digital twin</span></div>
+          <div class="n mono"><span>04</span><span>Data centres</span></div>
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="3" width="16" height="6"/><rect x="4" y="11" width="16" height="6"/><path d="M8 6h.01M8 14h.01M4 21h16"/></svg></span>
-          <h3>Data-centre intelligence</h3>
-          <p>A digital twin of sites, racks and capacity, so planning questions get answered in seconds instead of spreadsheets.</p>
-          <div class="tags"><span>Digital twin</span><span>Analytics</span><span>Maps</span></div>
+          <h3>A live map of data centres</h3>
+          <p>Every site, rack and server on one screen, so questions about space and capacity are answered in seconds, not from spreadsheets.</p>
+          <div class="tags"><span>Capacity</span><span>Maps</span><span>Planning</span></div>
         </article>
         <article class="prod rv"><span class="bl"></span>
-          <div class="n mono"><span>05</span><span>Sovereign</span></div>
+          <div class="n mono"><span>05</span><span>Security</span></div>
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3 4 6v6c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span>
-          <h3>Secure LLM apps</h3>
-          <p>Chat and AI apps running on in-country Kubernetes platforms, with enterprise sign-in, secrets kept in a vault and nothing leaving the border.</p>
-          <div class="tags"><span>Kubernetes</span><span>SSO</span><span>LLM</span></div>
+          <h3>Secure AI chat apps</h3>
+          <p>AI chat and apps hosted inside the UAE, with company sign-in and passwords locked away, so data never leaves the country.</p>
+          <div class="tags"><span>UAE hosting</span><span>Company sign-in</span><span>AI chat</span></div>
         </article>
         <article class="prod wide rv"><span class="bl"></span>
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
           <div class="txt">
-            <div class="n mono"><span>06 · Governance</span></div>
-            <h3>Cloud governance automation</h3>
-            <p>Audit findings and cloud spend turned into prioritised action plans and live dashboards that leaders actually read.</p>
+            <div class="n mono"><span>06 · Cloud costs</span></div>
+            <h3>Cloud audit &amp; cost dashboards</h3>
+            <p>Audit findings and cloud spending turned into a clear to-do list and live dashboards that leaders actually read.</p>
           </div>
-          <div class="tags"><span>FinOps</span><span>Compliance</span><span>Dashboards</span></div>
+          <div class="tags"><span>Cloud costs</span><span>Audits</span><span>Dashboards</span></div>
         </article>
       </div>
-      <p class="note-s rv">Selected work. Internal products are described by what they do, without confidential detail.</p>
+      <p class="note-s rv">A selection of my work. Internal products are described by what they do, without confidential details.</p>
 
       <div class="eco rv">
         <div class="eco-h">
-          <span class="mono acc">The ecosystem I build in</span>
-          <h3>Impact from TII &amp; ATRC</h3>
-          <p>I work inside one of the region's most ambitious AI research ecosystems. These are some of the landmark projects from our wider teams.</p>
+          <span class="mono acc">Where I work</span>
+          <h3>AI at TII &amp; ATRC</h3>
+          <p>TII and ATRC are home to some of the best-known AI research in the region. Here is where my work fits, next to a few projects from the wider teams.</p>
         </div>
         <div class="eco-g">
-          <article><span class="mono">TII</span><h4>Falcon open LLMs</h4><p>Open-source language models from Abu Dhabi, used by developers worldwide.</p></article>
-          <article><span class="mono">TII</span><h4>Arabic &amp; Emirati AI</h4><p>Falcon models for Arabic dialects and Emirati Arabic, plus speech recognition.</p></article>
-          <article><span class="mono">ATRC · ASPIRE</span><h4>A2RL autonomous racing</h4><p>A racing league where AI, not a driver, is behind the wheel.</p></article>
-          <article><span class="mono">TII</span><h4>Edge AI &amp; robotics</h4><p>Research into autonomous systems and on-device AI with industry partners.</p></article>
+          <article class="mine"><span class="mono">My work</span><h4>The shared AI platform</h4><p>The secure platform that teams across TII and ATRC use to build, host and run AI: GPU and cloud infrastructure, inference with reserved capacity (PTUs), an AI hub for approved apps and agents, and a security hub over all of it.</p></article>
+          <article><span class="mono">TII</span><h4>Falcon AI models</h4><p>Free, open AI language models built in Abu Dhabi and used by developers around the world.</p></article>
+          <article><span class="mono">TII</span><h4>Arabic &amp; Emirati AI</h4><p>AI that understands Arabic dialects and Emirati Arabic, including speech.</p></article>
+          <article><span class="mono">ATRC · ASPIRE</span><h4>A2RL self-driving racing</h4><p>A race series where AI, not a driver, is behind the wheel.</p></article>
+          <article><span class="mono">TII</span><h4>Robotics &amp; on-device AI</h4><p>Robots and AI that run on the device itself, built with industry partners.</p></article>
         </div>
-        <p class="eco-n">Institutional projects by TII and ATRC teams, shown for context. My own work is the platform and product layer above.</p>
+        <p class="eco-n">The highlighted card is my own work. The others are projects by the wider TII and ATRC teams.</p>
       </div>
+    </div>
     </div>
   </section>
 
   <section class="blk" id="how">
     <div class="wrap">
-      <div class="row rv"><span class="mono"><span class="acc">02</span>&nbsp;&nbsp;How I work</span><span class="mono">Product thinking · platform depth</span></div>
+      <div class="row rv"><span class="mono"><span class="acc">02</span>&nbsp;&nbsp;How I work</span><span class="mono">How I run a project</span></div>
       <div class="how">
         <div class="rv">
           <h2>Builder.<br><span class="g">Architect.<br>Researcher.</span></h2>
           <div class="steps" style="margin-top:40px">
-            <div class="step"><div><h3>Start with a working version</h3><p>A real, clickable product in front of users fast, then improve it with their feedback.</p></div></div>
-            <div class="step"><div><h3>Secure and sovereign by design</h3><p>Data residency, sign-in and guardrails are part of the first design, not a later fix.</p></div></div>
-            <div class="step"><div><h3>Build once, reuse everywhere</h3><p>Platforms and patterns that let the next team launch faster than the last one.</p></div></div>
-            <div class="step"><div><h3>Grounded in research</h3><p>My PhD keeps my work close to where AI is going, not just where it is today.</p></div></div>
+            <div class="step"><div><h3>Start with a working version</h3><p>Put something real in front of users quickly, then improve it based on what they say.</p></div></div>
+            <div class="step"><div><h3>Security from day one</h3><p>Where the data lives, who can sign in and what the AI is allowed to do are decided at the start, not patched in later.</p></div></div>
+            <div class="step"><div><h3>Build once, use many times</h3><p>Shared platforms, so each new team launches faster than the one before.</p></div></div>
+            <div class="step"><div><h3>Backed by research</h3><p>My PhD keeps me close to where AI is going, not just where it is today.</p></div></div>
           </div>
         </div>
         <div class="rv">
           <div class="lm" id="lm" aria-label="Illustration: a language model choosing the next word">
             <span class="c tl"></span><span class="c br"></span>
             <div class="hd mono"><span class="live">Language model · <b>live</b></span><span id="lm-step">step 1</span></div>
-            <div class="lab mono"><span>Context · shaded by attention</span><span>hover a word</span></div>
+            <div class="lab mono"><span>Words so far · darker = more important</span><span>hover a word</span></div>
             <div class="ctx" id="lm-ctx"></div>
-            <div class="lab mono"><span>Next word · probability</span><span>temperature 0.7</span></div>
+            <div class="lab mono"><span>Next word · how likely</span><span>live example</span></div>
             <div class="bars" id="lm-bars"></div>
-            <div class="ft mono"><span>tokens → attention → softmax → pick</span><span id="lm-n">1 / 3</span></div>
+            <div class="ft mono"><span>read → weigh → score → pick</span><span id="lm-n">1 / 3</span></div>
           </div>
-          <p class="cap"><b>I know what's under the hood.</b> A language model reads the words so far, weighs which ones matter, scores every possible next word and picks one. Numbers here are illustrative.</p>
+          <p class="cap"><b>How an AI model writes.</b> It reads the words so far, works out which ones matter most, scores every possible next word and picks one. The numbers are just an example.</p>
         </div>
       </div>
     </div>
@@ -580,11 +642,11 @@ dialog.qr-pop[open]{animation:qrin .25s ease-out}
       <div class="row rv"><span class="mono"><span class="acc">03</span>&nbsp;&nbsp;The path</span><span class="mono">16 years · one region</span></div>
       <h2 class="rv" style="margin-bottom:clamp(44px,5vw,72px)">From the data centre<br><span class="g">to AI products.</span></h2>
       <div class="rail rv">
-        <article class="job"><div class="logo l-ek"><span>Emirates</span></div><div class="yr mono">2010 – 2014 · Dubai</div><h3>Emirates Airline</h3><div class="t">Technical Consultant</div><div class="win">Kept <b>emirates.com</b> running</div><p>Oracle and middleware behind the airline's website, and the group's first workloads on AWS.</p></article>
-        <article class="job"><div class="logo l-ac"><span>accelya</span></div><div class="yr mono">2014 – 2021 · Dubai</div><h3>Accelya Group</h3><div class="t">Cloud Solution Architect</div><div class="win"><b>3 clouds</b>, one airline-tech estate</div><p>Migrations to Azure, AWS and Oracle Cloud, high-availability hybrid designs and an AWS data lake.</p></article>
-        <article class="job"><div class="logo l-wi"><span>wipro</span></div><div class="yr mono">2021 – 2022 · Dubai</div><h3>Wipro</h3><div class="t">Solutions Architect</div><div class="win">Al-Futtaim's <b>exit to Azure</b></div><p>On-site architect from business case to data-centre exit for one of the region's largest groups.</p></article>
-        <article class="job"><div class="logo l-c42"><span>CORE42</span></div><div class="yr mono">2022 – 2024 · Abu Dhabi</div><h3>Core42 · G42</h3><div class="t">Cloud Solutions Architect</div><div class="win">The <b>UAE National Cloud</b></div><p>Pre-sales architecture for government migration, disaster recovery and modernisation.</p></article>
-        <article class="job now"><div class="logo l-tii"><span>TII</span></div><div class="yr mono">2024 – now · Abu Dhabi</div><h3>Technology Innovation Institute</h3><div class="t">Senior Architect, AI &amp; Cloud Platforms</div><div class="win">Building <b>AI products</b> &amp; platforms</div><p>AI apps, agents and the sovereign platforms beneath them, from GPU compute to the screens people use.</p></article>
+        <article class="job"><div class="logo l-ek"><span>Emirates</span></div><div class="yr mono">2010 – 2014 · Dubai</div><h3>Emirates Airline</h3><div class="t">Technical Consultant</div><div class="win">Kept <b>emirates.com</b> running</div><p>Ran the databases behind the airline's website, and moved the group's first systems to AWS.</p></article>
+        <article class="job"><div class="logo l-ac"><span>accelya</span></div><div class="yr mono">2014 – 2021 · Dubai</div><h3>Accelya Group</h3><div class="t">Cloud Solution Architect</div><div class="win">Moved airline systems to <b>3 clouds</b></div><p>Moves to Azure, AWS and Oracle Cloud, systems built to stay online, and an AWS data platform for analytics.</p></article>
+        <article class="job"><div class="logo l-wi"><span>wipro</span></div><div class="yr mono">2021 – 2022 · Dubai</div><h3>Wipro</h3><div class="t">Solutions Architect</div><div class="win">Moved <b>Al-Futtaim to Azure</b></div><p>On-site architect, from the business case to closing the old data centre, for one of the region's largest groups.</p></article>
+        <article class="job"><div class="logo l-c42"><span>CORE42</span></div><div class="yr mono">2022 – 2024 · Abu Dhabi</div><h3>Core42 · G42</h3><div class="t">Cloud Solutions Architect</div><div class="win">The <b>UAE National Cloud</b></div><p>Designed cloud moves, backup and upgrades for government entities.</p></article>
+        <article class="job now"><div class="logo l-tii"><span>TII</span></div><div class="yr mono">2024 – now · Abu Dhabi</div><h3>Technology Innovation Institute</h3><div class="t">Senior Architect, AI &amp; Cloud Platforms</div><div class="win">Building an <b>organisation-wide AI platform</b></div><p>The shared data and AI platform, plus AI apps and agents, from the GPU servers to the screens people use.</p></article>
       </div>
     </div>
   </section>
@@ -596,8 +658,8 @@ dialog.qr-pop[open]{animation:qrin .25s ease-out}
         <div class="badge"><div><b>PhD</b><span>Artificial<br>intelligence</span></div></div>
         <div>
           <h3>Doctoral research<br>in artificial intelligence</h3>
-          <p>My research sits where my day job meets the science: making AI efficient, trustworthy and deployable in the real world, from how large models are served to how sovereign AI works in practice.</p>
-          <div class="tags"><span>Efficient inference</span><span>Trustworthy AI</span><span>Sovereign AI</span><span>AI platforms</span></div>
+          <p>My research follows the same questions I face at work: how to run large AI models faster and for less, how to make them safe to trust, and how a country can run its own AI.</p>
+          <div class="tags"><span>Faster, cheaper AI</span><span>AI you can trust</span><span>National AI</span><span>AI platforms</span></div>
         </div>
       </div>
 </div>
@@ -608,7 +670,7 @@ dialog.qr-pop[open]{animation:qrin .25s ease-out}
     <div class="wrap">
       <img class="av rv" src="img/avatar.jpg" alt="Farookh Rangrej" width="120" height="120" loading="lazy">
       <h2 class="rv">Let's build<br><span class="g">something</span><span class="dot"></span></h2>
-      <p class="lede rv">Have an AI idea that needs to become a real product? Or a platform that needs to be ready for AI? I'd like to hear about it.</p>
+      <p class="lede rv">Have an AI idea you want to turn into a real product, or systems you want ready for AI? Send me a message. I'm happy to talk.</p>
       <div class="ctas rv">
         <a class="btn pri" href="https://wa.me/971528325607?text=Hi%20Farookh%2C%20" target="_blank" rel="noopener">WhatsApp me</a>
         <a class="btn" href="https://www.linkedin.com/in/farookh-rangrej/" target="_blank" rel="noopener">LinkedIn</a>
@@ -807,14 +869,14 @@ dialog.qr-pop[open]{animation:qrin .25s ease-out}
 {
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // "now building" rotator
-  const items = ['AI agent platforms', 'enterprise AI copilots', 'network & security intelligence', 'data-centre digital twins', 'secure, sovereign LLM apps'];
+  const items = ['an AI platform for a whole organisation', 'a platform for AI apps and agents', 'AI assistants for business systems', 'AI for network & security teams', 'secure AI chat, hosted in the UAE'];
   const nv = document.getElementById('nowv'); let k = 0;
   if (!still) setInterval(() => {
     k = (k + 1) % items.length; const target = items[k]; let i = 0;
     const typer = setInterval(() => { nv.textContent = target.slice(0, ++i); if (i >= target.length) clearInterval(typer); }, 38);
   }, 2800);
   // statement lights up word by word as you scroll
-  const box = document.getElementById('saytxt'), HL = ['production:', 'secure,', 'in‑country,', 'real', 'people.'];
+  const box = document.getElementById('saytxt'), HL = ['live:', 'secure,', 'UAE,', 'real', 'people'];
   box.innerHTML = box.textContent.split(' ').map(w => `<span class="w${HL.includes(w) ? ' hl' : ''}">${w}</span>`).join(' ');
   const ws = [...box.querySelectorAll('.w')];
   const lite = () => {
