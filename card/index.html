@@ -112,11 +112,11 @@ footer a:hover{color:var(--ink)}
     <div class="tags"><span>16 yrs</span><span>AWS</span><span>Azure</span><span>Google Cloud</span><span>AI platforms</span></div>
   </div>
 
-  <a class="save" href="farookh-rangrej.vcf" download data-goatcounter-click="save-contact" data-goatcounter-title="Save contact">
+  <a class="save" href="farookh-rangrej.vcf" data-goatcounter-click="save-contact" data-goatcounter-title="Save contact">
     Save contact
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg>
   </a>
-  <p class="mono hint">Adds me to your phone's contacts · iPhone &amp; Android</p>
+  <p class="mono hint" data-save-hint>Adds me to your contacts · iPhone &amp; Android</p>
 
   <div class="quick">
     <a class="qb wa" href="https://wa.me/971528325607?text=Hi%20Farookh%2C%20we%20met%20at%20GITEX.%20" target="_blank" rel="noopener" data-goatcounter-click="whatsapp" data-goatcounter-title="WhatsApp">
@@ -180,6 +180,13 @@ footer a:hover{color:var(--ink)}
     b.hidden = false;
     b.addEventListener('click', () => navigator.share({title: 'Farookh Rangrej', text: 'Senior Architect, AI &amp; Cloud Platforms, Technology Innovation Institute', url: 'https://farookhrangrej.com/card/'}).catch(() => {}));
   }
+}
+</script>
+<script>
+{
+  const a = /Android/i.test(navigator.userAgent), i = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const t = a ? 'Then open the downloaded file to add it to Contacts' : i ? 'Opens your contacts · tap Create New Contact' : 'Adds me to your contacts · iPhone & Android';
+  document.querySelectorAll('[data-save-hint]').forEach(el => el.textContent = t);
 }
 </script>
 </body>
