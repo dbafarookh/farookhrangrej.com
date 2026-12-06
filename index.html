@@ -149,6 +149,36 @@ footer a:hover{color:var(--ink)}
   .intro{grid-template-columns:24px 1fr;gap:14px}
   .list summary{padding-right:40px}
 }
+
+/* contact QR: side tab + panel */
+.qr-tab{position:fixed;z-index:50;left:0;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:12px;padding:16px 10px;background:var(--acc);color:#0b0c0c;border:0;cursor:pointer;font:500 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;box-shadow:0 8px 30px rgba(0,0,0,.35);transition:padding .2s}
+.qr-tab:hover{padding-left:16px}
+.qr-tab svg{width:22px;height:22px}
+.qr-tab span{writing-mode:vertical-rl;transform:rotate(180deg)}
+dialog.qr-pop{margin:auto;border:1px solid var(--line);background:#121313;color:var(--ink);padding:0;width:min(400px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto}
+dialog.qr-pop::backdrop{background:rgba(5,6,6,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+dialog.qr-pop[open]{animation:qrin .25s ease-out}
+@keyframes qrin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.qr-pop .hd{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line);color:var(--mute)}
+.qr-pop .x{background:none;border:0;color:var(--ink);font:400 26px/1 var(--body);cursor:pointer;padding:0 4px}
+.qr-pop .bd{padding:22px 20px 20px;text-align:center}
+.qr-pop .who{display:flex;align-items:center;gap:14px;text-align:left;margin-bottom:18px}
+.qr-pop .who img{flex:none;width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid var(--acc)}
+.qr-pop .who b{display:block;font:700 26px/1 var(--disp);text-transform:uppercase;letter-spacing:.01em}
+.qr-pop .who small{color:var(--mute);font-size:13.5px}
+.qr-pop .code{display:block;width:100%;height:auto;aspect-ratio:1;max-width:280px;margin:0 auto;border-radius:14px;background:#fff}
+.qr-pop .hint{color:var(--dim);margin:12px 0 18px}
+.qr-pop .acts{display:grid;gap:8px}
+.qr-pop .acts a{display:flex;align-items:center;justify-content:center;gap:10px;padding:14px;border:1px solid var(--line);font:600 19px/1 var(--disp);text-transform:uppercase;letter-spacing:.03em;transition:border-color .2s}
+.qr-pop .acts a:hover{border-color:var(--ink)}
+.qr-pop .acts a.pri{background:var(--acc);color:#0b0c0c;border-color:var(--acc)}
+.qr-pop .acts .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.qr-pop .acts svg{width:18px;height:18px;flex:none}
+@media (max-width:760px){
+  .qr-tab{top:auto;bottom:calc(env(safe-area-inset-bottom) + 18px);left:16px;transform:none;flex-direction:row;padding:13px 16px;border-radius:999px}
+  .qr-tab:hover{padding-left:16px}
+  .qr-tab span{writing-mode:horizontal-tb;transform:none}
+}
 </style>
 </head>
 <body>
@@ -328,6 +358,35 @@ footer a:hover{color:var(--ink)}
   </section>
 </main>
 
+<button class="qr-tab" type="button" id="qr-open" aria-haspopup="dialog" aria-controls="qr-pop">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3h8v8H3V3Zm2 2v4h4V5H5Zm8-2h8v8h-8V3Zm2 2v4h4V5h-4ZM3 13h8v8H3v-8Zm2 2v4h4v-4H5Zm11-2h2v2h-2v-2Zm-3 0h2v3h-2v-3Zm5 2h3v2h-3v-2Zm-5 3h3v3h-3v-3Zm4 1h2v2h-2v-2Zm2-2h2v4h-2v-4Z"/></svg>
+  <span>QR · Save contact</span>
+</button>
+
+<dialog class="qr-pop" id="qr-pop" aria-labelledby="qr-title">
+  <div class="hd mono"><span id="qr-title"><span class="acc">+</span>&nbsp;&nbsp;Contact card</span><button class="x" type="button" id="qr-close" aria-label="Close">×</button></div>
+  <div class="bd">
+    <div class="who">
+      <img src="card/avatar.jpg" alt="" width="56" height="56" loading="lazy">
+      <div><b>Farookh Rangrej</b><small>Senior Architect, AI &amp; Cloud Platforms · TII</small></div>
+    </div>
+    <img class="code" src="card/qr.png" alt="QR code: scan to save Farookh Rangrej's contact" width="720" height="720" loading="lazy">
+    <p class="mono hint">Scan with your phone camera</p>
+    <div class="acts">
+      <a class="pri" href="card/farookh-rangrej.vcf" download>Save contact
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg></a>
+      <div class="two">
+        <a href="https://wa.me/971528325607?text=Hi%20Farookh%2C%20" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="https://www.linkedin.com/in/farookh-rangrej/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+      <div class="two">
+        <a href="card/qr.png" download="farookh-rangrej-qr.png">Download QR</a>
+        <a href="card/">Open card</a>
+      </div>
+    </div>
+  </div>
+</dialog>
+
 <footer>
   <div class="wrap mono">
     <span>© 2026 Farookh Rangrej</span>
@@ -405,6 +464,18 @@ footer a:hover{color:var(--ink)}
   new IntersectionObserver(es => es[0].isIntersecting ? start() : stop()).observe(cv);
   let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(build, 200); });
   (document.fonts ? document.fonts.load('700 100px "Barlow Condensed"') : Promise.resolve()).catch(() => {}).then(build);
+}
+</script>
+<script>
+{
+  const pop = document.getElementById('qr-pop');
+  const open = () => { if (!pop.open) pop.showModal(); };
+  document.getElementById('qr-open').addEventListener('click', open);
+  document.getElementById('qr-close').addEventListener('click', () => pop.close());
+  pop.addEventListener('click', e => { if (e.target === pop) pop.close(); });
+  pop.addEventListener('close', () => { if (location.hash === '#qr') history.replaceState(null, '', location.pathname); });
+  if (location.hash === '#qr') open();
+  addEventListener('hashchange', () => { if (location.hash === '#qr') open(); });
 }
 </script>
 </body>
