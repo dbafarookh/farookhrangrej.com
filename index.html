@@ -168,6 +168,9 @@ dialog.qr-pop[open]{animation:qrin .25s ease-out}
 .qr-pop .who small{color:var(--mute);font-size:13.5px}
 .qr-pop .code{display:block;width:100%;height:auto;aspect-ratio:1;max-width:280px;margin:0 auto;border-radius:14px;background:#fff}
 .qr-pop .hint{color:var(--dim);margin:12px 0 18px}
+.qr-pop .seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);margin:0 auto 14px;max-width:280px}
+.qr-pop .seg button{background:none;border:0;color:var(--mute);font:inherit;letter-spacing:inherit;text-transform:inherit;padding:10px 6px;cursor:pointer}
+.qr-pop .seg button[aria-selected="true"]{background:var(--ink);color:#0b0c0c}
 .qr-pop .acts{display:grid;gap:8px}
 .qr-pop .acts a{display:flex;align-items:center;justify-content:center;gap:10px;padding:14px;border:1px solid var(--line);font:600 19px/1 var(--disp);text-transform:uppercase;letter-spacing:.03em;transition:border-color .2s}
 .qr-pop .acts a:hover{border-color:var(--ink)}
@@ -370,8 +373,12 @@ dialog.qr-pop[open]{animation:qrin .25s ease-out}
       <img src="card/avatar.jpg" alt="" width="56" height="56" loading="lazy">
       <div><b>Farookh Rangrej</b><small>Senior Architect, AI &amp; Cloud Platforms · TII</small></div>
     </div>
-    <img class="code" src="card/qr.png" alt="QR code: scan to save Farookh Rangrej's contact" width="720" height="720" loading="lazy">
-    <p class="mono hint">Scan with your phone camera</p>
+    <div class="seg mono" role="tablist" aria-label="QR type">
+      <button type="button" role="tab" id="seg-card" aria-selected="true">Full card</button>
+      <button type="button" role="tab" id="seg-save" aria-selected="false">Quick save</button>
+    </div>
+    <img class="code" id="qr-img" src="card/qr.png" alt="QR code: opens Farookh Rangrej's contact card" width="720" height="720" loading="lazy">
+    <p class="mono hint" id="qr-hint">Scan · opens my card</p>
     <div class="acts">
       <a class="pri" href="card/farookh-rangrej.vcf" download>Save contact
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg></a>
@@ -380,7 +387,7 @@ dialog.qr-pop[open]{animation:qrin .25s ease-out}
         <a href="https://www.linkedin.com/in/farookh-rangrej/" target="_blank" rel="noopener">LinkedIn</a>
       </div>
       <div class="two">
-        <a href="card/qr.png" download="farookh-rangrej-qr.png">Download QR</a>
+        <a href="card/qr.png" id="qr-dl" download="farookh-rangrej-qr.png">Download QR</a>
         <a href="card/">Open card</a>
       </div>
     </div>
@@ -469,13 +476,24 @@ dialog.qr-pop[open]{animation:qrin .25s ease-out}
 <script>
 {
   const pop = document.getElementById('qr-pop');
-  const open = () => { if (!pop.open) pop.showModal(); };
+  const img = document.getElementById('qr-img'), hint = document.getElementById('qr-hint'), dl = document.getElementById('qr-dl');
+  const sc = document.getElementById('seg-card'), ss = document.getElementById('seg-save');
+  const mode = quick => {
+    sc.setAttribute('aria-selected', !quick); ss.setAttribute('aria-selected', quick);
+    img.src = quick ? 'card/qr-save.png' : 'card/qr.png';
+    img.alt = quick ? "QR code: saves Farookh Rangrej's contact straight away" : "QR code: opens Farookh Rangrej's contact card";
+    hint.textContent = quick ? 'Scan · saves my contact straight away' : 'Scan · opens my card';
+    dl.href = img.getAttribute('src'); dl.download = quick ? 'farookh-rangrej-quick-save-qr.png' : 'farookh-rangrej-qr.png';
+  };
+  sc.addEventListener('click', () => mode(false)); ss.addEventListener('click', () => mode(true));
+  const open = () => { mode(location.hash === '#save'); if (!pop.open) pop.showModal(); };
   document.getElementById('qr-open').addEventListener('click', open);
   document.getElementById('qr-close').addEventListener('click', () => pop.close());
   pop.addEventListener('click', e => { if (e.target === pop) pop.close(); });
-  pop.addEventListener('close', () => { if (location.hash === '#qr') history.replaceState(null, '', location.pathname); });
-  if (location.hash === '#qr') open();
-  addEventListener('hashchange', () => { if (location.hash === '#qr') open(); });
+  const isPopHash = () => location.hash === '#qr' || location.hash === '#save';
+  pop.addEventListener('close', () => { if (isPopHash()) history.replaceState(null, '', location.pathname); });
+  if (isPopHash()) open();
+  addEventListener('hashchange', () => { if (isPopHash()) open(); });
 }
 </script>
 </body>
