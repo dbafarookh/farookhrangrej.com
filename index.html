@@ -175,6 +175,7 @@ dialog.qr-pop[open]{animation:qrin .25s ease-out}
 .qr-pop .acts a{display:flex;align-items:center;justify-content:center;gap:10px;padding:14px;border:1px solid var(--line);font:600 19px/1 var(--disp);text-transform:uppercase;letter-spacing:.03em;transition:border-color .2s}
 .qr-pop .acts a:hover{border-color:var(--ink)}
 .qr-pop .acts a.pri{background:var(--acc);color:#0b0c0c;border-color:var(--acc)}
+.qr-pop .savehint{color:var(--dim);font-size:10.5px;margin:2px 0 4px}
 .qr-pop .acts .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .qr-pop .acts svg{width:18px;height:18px;flex:none}
 @media (max-width:760px){
@@ -380,8 +381,9 @@ dialog.qr-pop[open]{animation:qrin .25s ease-out}
     <img class="code" id="qr-img" src="card/qr.png" alt="QR code: opens Farookh Rangrej's contact card" width="720" height="720" loading="lazy">
     <p class="mono hint" id="qr-hint">Scan · opens my card</p>
     <div class="acts">
-      <a class="pri" href="card/farookh-rangrej.vcf" download>Save contact
+      <a class="pri" href="card/farookh-rangrej.vcf">Save contact
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg></a>
+      <p class="mono savehint" data-save-hint>Adds me to your contacts</p>
       <div class="two">
         <a href="https://wa.me/971528325607?text=Hi%20Farookh%2C%20" target="_blank" rel="noopener">WhatsApp</a>
         <a href="https://www.linkedin.com/in/farookh-rangrej/" target="_blank" rel="noopener">LinkedIn</a>
@@ -494,6 +496,13 @@ dialog.qr-pop[open]{animation:qrin .25s ease-out}
   pop.addEventListener('close', () => { if (isPopHash()) history.replaceState(null, '', location.pathname); });
   if (isPopHash()) open();
   addEventListener('hashchange', () => { if (isPopHash()) open(); });
+}
+</script>
+<script>
+{
+  const a = /Android/i.test(navigator.userAgent), i = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const t = a ? 'Then open the downloaded file to add it to Contacts' : i ? 'Opens your contacts · tap Create New Contact' : 'Adds me to your contacts · iPhone & Android';
+  document.querySelectorAll('[data-save-hint]').forEach(el => el.textContent = t);
 }
 </script>
 </body>
